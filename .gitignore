@@ -1,0 +1,10 @@
+# Generated mods and comparison images: large, and derived from the game's art.
+# Published as release archives, not in git.
+/mods/
+/previews/
+/work/
+/weights/
+__pycache__/
+*.pyc
+.venv/
+/config.toml

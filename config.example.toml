@@ -1,0 +1,18 @@
+# Copy to config.toml (git-ignored) and adjust. Every key is optional and can
+# also be given as a command-line flag (--fa ...) or an environment variable
+# (HDTEX_FA ...). Relative paths are relative to this file's folder.
+
+# Forged Alliance install folder (or its gamedata/ folder, or an unpacked gamedata folder).
+fa = "C:/Program Files (x86)/Steam/steamapps/common/Supreme Commander Forged Alliance"
+
+# Optional: FAF's unit files, which override the base game's.
+# A FAForever/fa git checkout, or the FAF client's gamedata folder (.nx2 archives).
+# faf = "../fa"
+
+# weights = "weights"    # model weights (tools/get_weights.py downloads them)
+# work = "work"          # intermediate images
+# mods = "mods"          # generated mods
+# previews = "previews"  # full-size PNGs and comparison sheets
+
+# Comparison renders (tools/compare/) only:
+# engine = "../rts-core-engine/target/release/rts-core-engine"

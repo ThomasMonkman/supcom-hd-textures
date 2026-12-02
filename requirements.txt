@@ -1,0 +1,7 @@
+# Python 3.11+. Install torch first from https://pytorch.org for a CUDA build if you have an NVIDIA GPU.
+torch
+spandrel
+numpy
+pillow
+etcpak
+quicktex
