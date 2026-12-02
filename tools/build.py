@@ -19,6 +19,7 @@ import os
 import sys
 import time
 from collections import defaultdict
+from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -27,6 +28,7 @@ import hdunit  # noqa: E402
 from gamedata import FACTIONS, GameData, dds_size  # noqa: E402
 
 MOD_NAMES = {"uef": "uef-hd-2048", "aeon": "aeon-hd", "cybran": "cybran-hd", "seraphim": "seraphim-hd"}
+DEFAULT_SIZES = SimpleNamespace(t1_size=1024, t2_size=2048, big_size=4096, big_length=7.0, size=None, bc7_size=None)
 
 
 def sizes(info, a):
@@ -117,10 +119,10 @@ def main():
     ap.add_argument("targets", nargs="+", metavar="target")
     config.add_args(ap)
     g = ap.add_argument_group("sizes")
-    g.add_argument("--t1-size", type=int, default=1024)
-    g.add_argument("--t2-size", type=int, default=2048, help="T2, T3, experimentals, ACUs")
-    g.add_argument("--big-size", type=int, default=4096, help=".bc7.dds size for large experimentals")
-    g.add_argument("--big-length", type=float, default=7.0, help="experimentals this long (largest of SizeX/Y/Z) or more are large")
+    g.add_argument("--t1-size", type=int, default=DEFAULT_SIZES.t1_size)
+    g.add_argument("--t2-size", type=int, default=DEFAULT_SIZES.t2_size, help="T2, T3, experimentals, ACUs")
+    g.add_argument("--big-size", type=int, default=DEFAULT_SIZES.big_size, help=".bc7.dds size for large experimentals")
+    g.add_argument("--big-length", type=float, default=DEFAULT_SIZES.big_length, help="experimentals this long (largest of SizeX/Y/Z) or more are large")
     g.add_argument("--size", type=int, help="force this DXT size for every unit")
     g.add_argument("--bc7-size", type=int, help="force this BC7 size for every unit")
     ap.add_argument("--format", choices=["both", "dxt", "bc7"], default="both", help="both: X.dds DXT + X.bc7.dds BC7")
