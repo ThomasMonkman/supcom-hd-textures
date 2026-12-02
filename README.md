@@ -9,6 +9,37 @@ for better quality.
 **This repository contains no game assets.** It holds only the scripts. You
 generate the mods yourself from your own copy of the game.
 
+## Before and after
+
+Rendered in rts-core-engine with team colour red. Close-ups at 1:1 pixels, original on the left:
+
+**Aeon Specter**
+
+![Aeon Specter: original and HD](docs/showcase/UAA0203_detail.webp)
+
+**Cybran Renegade**
+
+![Cybran Renegade: original and HD](docs/showcase/URA0203_detail.webp)
+
+**Seraphim Vulthoo**
+
+![Seraphim Vulthoo: original and HD](docs/showcase/XSA0203_detail.webp)
+
+**UEF Fatboy (4096)**
+
+![UEF Fatboy (4096): original and HD](docs/showcase/UEL0401_detail.webp)
+
+Whole units at two headings (original left, HD right; click for the full 4K image):
+
+| | |
+|---|---|
+| ![UEF Fatboy (4096)](docs/showcase/UEL0401.webp)<br>UEF Fatboy (4096) | ![UEF Valiant](docs/showcase/UES0201.webp)<br>UEF Valiant |
+| ![Aeon Exodus](docs/showcase/UAS0201.webp)<br>Aeon Exodus | ![Aeon Specter](docs/showcase/UAA0203.webp)<br>Aeon Specter |
+| ![Cybran Salem](docs/showcase/URS0201.webp)<br>Cybran Salem | ![Cybran Renegade](docs/showcase/URA0203.webp)<br>Cybran Renegade |
+| ![Seraphim Uashavoh](docs/showcase/XSS0201.webp)<br>Seraphim Uashavoh | ![Seraphim Vulthoo](docs/showcase/XSA0203.webp)<br>Seraphim Vulthoo |
+
+Images are lossy WebP (quality 90) to keep the repository small.
+
 ## How it works
 
 For every unit, `tools/build.py`:
