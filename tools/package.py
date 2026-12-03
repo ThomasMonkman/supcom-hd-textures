@@ -48,13 +48,16 @@ def package(mods, mod, variant, out, limit):
     keep = VARIANTS[variant]
     root = os.path.join(mods, mod)
     # mod_info.lua and LICENSE.txt go in every part
-    top = sorted(f for f in os.listdir(root) if os.path.isfile(os.path.join(root, f)))
+    # (hidden files, such as macOS's .DS_Store, are left out everywhere)
+    top = sorted(f for f in os.listdir(root) if not f.startswith(".") and os.path.isfile(os.path.join(root, f)))
     if "LICENSE.txt" not in top:
         raise SystemExit(f"{mod} has no LICENSE.txt: run tools/combine.py or rebuild it")
     units = []
     for u in sorted(os.listdir(os.path.join(root, "units"))):
         d = os.path.join(root, "units", u)
-        files = sorted(f for f in os.listdir(d) if keep(f))
+        if u.startswith("."):
+            continue
+        files = sorted(f for f in os.listdir(d) if keep(f) and not f.startswith("."))
         if files:  # (a borrower's folder is its blueprint alone)
             units.append((u, [(os.path.join(d, f), f"{mod}/units/{u}/{f}") for f in files]))
     # parts: whole unit folders, cut where the next folder's raw size could
