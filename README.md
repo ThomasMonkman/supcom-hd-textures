@@ -160,8 +160,27 @@ python tools/combine.py              # mods/all-hd: every faction mod's units
 
 `all-hd` holds the four faction mods' units in one mod, its files hard-linked
 to theirs (no extra disk space). It conflicts with the faction mods, so the mod
-manager won't enable it alongside them. Run it again after building more units. The preview PNGs let you re-encode without upscaling
-again: `python tools/dds.py reencode mods/aeon-hd previews`.
+manager won't enable it alongside them. Run it again after building more units.
+
+### Re-encoding
+
+The preview PNGs let you re-encode without upscaling again:
+`python tools/dds.py reencode mods/aeon-hd previews`.
+
+## Release zips
+
+```
+python tools/package.py              # dist/: every mod, fa and engine variants
+```
+
+For each mod (the four factions and `all-hd`), `fa` zips hold the DXT `.dds`
+files (Forged Alliance / FAF) and `engine` zips the `.bc7.dds` files
+(rts-core-engine, which loads `X.bc7.dds` where a blueprint names `X.dds`).
+`--variants both` packs both in one. Each zip unpacks to `<mod>/` in the
+game's `mods` folder. A mod over the limit (`--limit-mb`, default 2000, under
+GitHub's 2 GiB per release asset) is split into `.part1.zip`, `.part2.zip`,
+...: unzip every part into the same `mods` folder. `dist/SHA256SUMS` lists
+the zips.
 
 ## Comparison renders (optional)
 
@@ -170,6 +189,10 @@ again: `python tools/dds.py reencode mods/aeon-hd previews`.
 that engine: pass `--engine <path to the rts-core-engine binary>` (or set
 `engine` in `config.toml`). Shots are taken on Seton's Clutch by default; for
 another map pass `--map`, `--land-spot`, `--water-spot` and `--water-height`.
+
+`tools/compare/showcase.py <out> <quality> <UNIT> ...` turns sheets into the
+README's images (`docs/showcase/`): the sheet as lossy WebP, and a 1:1 crop of
+the unit, original beside HD.
 
 ## License
 

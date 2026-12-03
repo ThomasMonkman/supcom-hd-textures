@@ -115,6 +115,9 @@ def write_merge_bp(mods, mod, unit, owner=None):
         )
 
 
+REPO_URL = "https://github.com/ThomasMonkman/supcom-hd-textures"
+
+
 def mod_uid(mod):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, f"hd-textures/{mod}"))
 
@@ -127,7 +130,7 @@ def write_mod_info(mods, mod, conflicts=()):
             f'name = "{mod} HD textures"\nuid = "{mod_uid(mod)}"\nversion = 1\ncopyright = ""\n'
             'description = "Albedo, specteam and normal maps upscaled (4x-UltraSharp / RealESRGAN_x4plus): '
             '2048 for T2, T3 and experimentals, 1024 for T1."\n'
-            'author = ""\nurl = ""\nselectable = true\nenabled = true\nexclusive = false\nui_only = false\n'
+            f'author = "{REPO_URL}"\nurl = "{REPO_URL}"\nselectable = true\nenabled = true\nexclusive = false\nui_only = false\n'
             "requires = {}\nrequiresNames = {}\n"
             f"conflicts = {{{', '.join(repr(mod_uid(c)).replace(chr(39), chr(34)) for c in conflicts)}}}\n"
             "before = {}\nafter = {}\n"

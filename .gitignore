@@ -3,6 +3,7 @@
 /mods/
 /previews/
 /work/
+/dist/
 /weights/
 __pycache__/
 *.pyc
