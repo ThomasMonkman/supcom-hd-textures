@@ -27,7 +27,7 @@ import config  # noqa: E402
 import hdunit  # noqa: E402
 from gamedata import FACTIONS, GameData, dds_size  # noqa: E402
 
-MOD_NAMES = {"uef": "uef-hd-2048", "aeon": "aeon-hd", "cybran": "cybran-hd", "seraphim": "seraphim-hd"}
+MOD_NAMES = {"uef": "uef-hd", "aeon": "aeon-hd", "cybran": "cybran-hd", "seraphim": "seraphim-hd"}
 DEFAULT_SIZES = SimpleNamespace(t1_size=1024, t2_size=2048, big_size=4096, big_length=7.0, size=None, bc7_size=None)
 
 

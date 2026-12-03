@@ -132,7 +132,7 @@ Locations can also come from environment variables (`HDTEX_FA`, `HDTEX_FAF`,
 
 ```
 mods/
-  aeon-hd/                     (also uef-hd-2048, cybran-hd, seraphim-hd)
+  aeon-hd/                     (also uef-hd, cybran-hd, seraphim-hd)
     mod_info.lua
     units/UAL0201/
       UAL0201_unit.bp          Merge = true blueprint
