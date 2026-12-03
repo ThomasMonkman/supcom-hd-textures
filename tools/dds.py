@@ -6,6 +6,10 @@
   write:     fmt "both" (default) writes X.dds (DXT) and X.bc7.dds (BC7) side
              by side; rts-core-engine loads X.bc7.dds in place of X.dds when
              present, Forged Alliance ignores it. "dxt" or "bc7" writes one.
+             `opaque_dxt`: the DXT ignores the alpha (written as DXT1: no shader
+             reads it, see hdunit.albedo_alpha_unused).
+
+Re-encoding keeps each albedo's DXT1 / DXT5 choice: a DXT1 albedo stays DXT1.
 
 usage: dds.py reencode <mod_dir> <previews_dir> [--format both|dxt|bc7] [--jobs N]
        re-encodes every unit texture in a mod from its full-size RGBA preview PNG
@@ -86,13 +90,21 @@ def bc7_path(path):
     return path[:-4] + ".bc7.dds"
 
 
-def write(path, rgba, kind, fmt="both"):
+def opaque(rgba):
+    """`rgba` with its alpha at 255 (so it encodes as DXT1)."""
+    a = rgba.copy()
+    a[..., 3] = 255
+    return a
+
+
+def write(path, rgba, kind, fmt="both", opaque_dxt=False):
+    dxt = opaque(rgba) if opaque_dxt else rgba
     if fmt == "bc7":
         return write_bc7(path, rgba, kind)
     if fmt == "both":
         write_bc7(bc7_path(path), rgba, kind)
-        return write_dxt(path, rgba) + "+BC7"
-    return write_dxt(path, rgba)
+        return write_dxt(path, dxt) + "+BC7"
+    return write_dxt(path, dxt)
 
 
 def _reencode_unit(args):
@@ -109,10 +121,14 @@ def _reencode_unit(args):
         a = np.asarray(Image.open(src[0]).convert("RGBA"))
         # each file keeps its own size (the .bc7.dds may be larger than the .dds)
         targets = {"dxt": p, "bc7": bc7_path(p) if os.path.exists(bc7_path(p)) else p}
+        with open(p, "rb") as fh:
+            fourcc = fh.read(88)[84:88]
         for f in [f for f in FORMATS[1:] if fmt in (f, "both")]:
             with open(targets[f], "rb") as fh:
                 h, w = struct.unpack_from("<2I", fh.read(20), 12)
             b = a if a.shape[:2] == (h, w) else resize(a, (w, h))
+            if f == "dxt" and kind == "Albedo" and fourcc == b"DXT1":
+                b = opaque(b)
             r = write_dxt(p, b) if f == "dxt" else write_bc7(bc7_path(p) if fmt == "both" else p, b, kind)
             out.append(f"{unit} {kind} {w} {r}")
     return out

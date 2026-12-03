@@ -127,6 +127,8 @@ class UnitInfo:
         lod0 = lods[0] if lods and isinstance(lods[0], dict) else {}
         self.mesh = self._resolve(lod0.get("MeshName"), f"{uid}_lod0.scm")
         self.textures = {k: self._resolve(lod0.get(field), f"{uid}_{k}.dds") for k, field in KINDS.items()}
+        # every level of detail's technique (FAF's mesh.fx names)
+        self.shaders = {l["ShaderName"] for l in lods if isinstance(l, dict) and isinstance(l.get("ShaderName"), str)}
         phys = self.bp.get("Physics") or {}
         caps = phys.get("BuildOnLayerCaps") or {}
         motion = phys.get("MotionType")

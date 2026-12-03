@@ -16,6 +16,17 @@ import dds
 from gamedata import KINDS
 
 MODELS = {"color": "4x-UltraSharp.pth", "normals": "RealESRGAN_x4plus.pth"}
+# Techniques that never read the albedo's alpha, in FAF's mesh.fx (the PBR and
+# older UEF / Cybran / Aeon unit shaders take only its rgb) and rts-core-engine.
+# Seraphim's (team colour) and AeonCZAR's (glow) read it; so do alpha-tested ones.
+ALPHA_UNUSED_SHADERS = {"Unit", "UEFNavy", "Insect", "CybranNavy", "Aeon", "AeonNavy"}
+
+
+def albedo_alpha_unused(info):
+    """No technique the unit draws with reads its albedo's alpha: the DXT albedo
+    is written as DXT1, half DXT5's size (its colour block is DXT1's, so the
+    colour is the same). The BC7 keeps the alpha."""
+    return bool(info.shaders) and info.shaders <= ALPHA_UNUSED_SHADERS
 MODEL_FOR = {"Albedo": "color", "SpecTeam": "color", "NormalsTS": "normals"}
 
 
@@ -108,7 +119,8 @@ def mod_uid(mod):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, f"hd-textures/{mod}"))
 
 
-def write_mod_info(mods, mod):
+def write_mod_info(mods, mod, conflicts=()):
+    """`conflicts`: mods it can't be enabled with (by folder name)."""
     os.makedirs(os.path.join(mods, mod), exist_ok=True)
     with open(os.path.join(mods, mod, "mod_info.lua"), "w") as f:
         f.write(
@@ -116,7 +128,9 @@ def write_mod_info(mods, mod):
             'description = "Albedo, specteam and normal maps upscaled (4x-UltraSharp / RealESRGAN_x4plus): '
             '2048 for T2, T3 and experimentals, 1024 for T1."\n'
             'author = ""\nurl = ""\nselectable = true\nenabled = true\nexclusive = false\nui_only = false\n'
-            "requires = {}\nrequiresNames = {}\nconflicts = {}\nbefore = {}\nafter = {}\n"
+            "requires = {}\nrequiresNames = {}\n"
+            f"conflicts = {{{', '.join(repr(mod_uid(c)).replace(chr(39), chr(34)) for c in conflicts)}}}\n"
+            "before = {}\nafter = {}\n"
         )
 
 
@@ -132,13 +146,14 @@ def pack(info, work, mods, mod, size, bc7_size=None, previews=None, fmt="both", 
     for kind, full in merged(info, work).items():
         path = os.path.join(d, f"{unit}_{kind}.dds")
         a = _fit(full, size)
+        opaque = kind == "Albedo" and albedo_alpha_unused(info)
         if big:
             b = _fit(full, big)
-            r = dds.write_dxt(path, a) + "+" + dds.write_bc7(dds.bc7_path(path), b, kind) + f"@{big}"
+            r = dds.write_dxt(path, dds.opaque(a) if opaque else a) + "+" + dds.write_bc7(dds.bc7_path(path), b, kind) + f"@{big}"
             if previews:
                 Image.fromarray(b).save(os.path.join(previews, f"{unit}_{kind}_{big}.png"))
         else:
-            r = dds.write(path, a, kind, fmt)
+            r = dds.write(path, a, kind, fmt, opaque)
         if previews:
             Image.fromarray(a).save(os.path.join(previews, f"{unit}_{kind}_{size}.png"))
         out.append(f"{kind} {a.shape[1]}x{a.shape[0]} {r}")

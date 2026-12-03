@@ -145,7 +145,22 @@ previews/
 ```
 
 Copy a mod folder into your Forged Alliance / FAF `mods` folder and enable
-it in the mod manager. The preview PNGs let you re-encode without upscaling
+it in the mod manager.
+
+Albedos of units whose shaders never read the albedo's alpha (the UEF, Aeon
+and Cybran unit shaders) are written as DXT1, half the size of DXT5 with the
+same colour; Seraphim (alpha is team colour) and the CZAR (glow) keep DXT5.
+The `.bc7.dds` files keep the alpha either way.
+
+### One mod for everything
+
+```
+python tools/combine.py              # mods/all-hd: every faction mod's units
+```
+
+`all-hd` holds the four faction mods' units in one mod, its files hard-linked
+to theirs (no extra disk space). It conflicts with the faction mods, so the mod
+manager won't enable it alongside them. Run it again after building more units. The preview PNGs let you re-encode without upscaling
 again: `python tools/dds.py reencode mods/aeon-hd previews`.
 
 ## Comparison renders (optional)
