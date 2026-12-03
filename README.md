@@ -29,6 +29,10 @@ Rendered in rts-core-engine with team colour red. Close-ups at 1:1 pixels, origi
 
 ![UEF Fatboy (4096): original and HD](docs/showcase/UEL0401_detail.webp)
 
+**Aeon CZAR (4096)**
+
+![Aeon CZAR (4096): original and HD](docs/showcase/UAA0310_detail.webp)
+
 Whole units at two headings (original left, HD right; click for the full 4K image):
 
 | | |
@@ -37,6 +41,7 @@ Whole units at two headings (original left, HD right; click for the full 4K imag
 | ![Aeon Exodus](docs/showcase/UAS0201.webp)<br>Aeon Exodus | ![Aeon Specter](docs/showcase/UAA0203.webp)<br>Aeon Specter |
 | ![Cybran Salem](docs/showcase/URS0201.webp)<br>Cybran Salem | ![Cybran Renegade](docs/showcase/URA0203.webp)<br>Cybran Renegade |
 | ![Seraphim Uashavoh](docs/showcase/XSS0201.webp)<br>Seraphim Uashavoh | ![Seraphim Vulthoo](docs/showcase/XSA0203.webp)<br>Seraphim Vulthoo |
+| ![Aeon CZAR (4096)](docs/showcase/UAA0310.webp)<br>Aeon CZAR (4096) | |
 
 Images are lossy WebP (quality 90) to keep the repository small.
 
