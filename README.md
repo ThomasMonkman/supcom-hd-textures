@@ -196,6 +196,11 @@ the unit, original beside HD.
 
 ## License
 
-The scripts are MIT licensed (see `LICENSE`). Supreme Commander and its art
-belong to their owners; generated mods are derived from that art and are not
-covered by this license.
+The scripts are MIT licensed (see `LICENSE`).
+
+The mods are not: Supreme Commander and its art belong to their owners, and
+the textures are derived from that art. Each mod carries a `LICENSE.txt`
+(written by `hdunit.write_mod_info`, so every built or combined mod has one):
+use it with your own copy of the game, share it unchanged and free of charge,
+no commercial use (4x-UltraSharp is also CC BY-NC-SA 4.0), with credits for
+the upscaling models.

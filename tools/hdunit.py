@@ -122,12 +122,38 @@ def mod_uid(mod):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, f"hd-textures/{mod}"))
 
 
+MOD_LICENSE = f"""\
+Supreme Commander HD textures
+{REPO_URL}
+
+The textures in this mod are 4x AI upscales of the unit textures of
+Supreme Commander: Forged Alliance. That game and its art belong to their
+owners (Gas Powered Games / Square Enix); the textures are derived from it
+and no rights in the original art are granted here.
+
+You may use this mod with your own copy of the game, and share it unchanged
+and free of charge, with this file. You may not sell it or use it
+commercially. It comes with no warranty of any kind.
+
+Upscaling models used:
+  4x-UltraSharp by Kim2091 (https://huggingface.co/Kim2091/UltraSharp),
+    CC BY-NC-SA 4.0: albedo and SpecTeam textures
+  RealESRGAN_x4plus by Xintao Wang et al.
+    (https://github.com/xinntao/Real-ESRGAN), BSD-3-Clause: normal maps
+
+The scripts that build this mod are MIT licensed: see the repository.
+"""
+
+
 def write_mod_info(mods, mod, conflicts=()):
-    """`conflicts`: mods it can't be enabled with (by folder name)."""
+    """`conflicts`: mods it can't be enabled with (by folder name). Also
+    writes the mod's LICENSE.txt."""
     os.makedirs(os.path.join(mods, mod), exist_ok=True)
+    with open(os.path.join(mods, mod, "LICENSE.txt"), "w") as f:
+        f.write(MOD_LICENSE)
     with open(os.path.join(mods, mod, "mod_info.lua"), "w") as f:
         f.write(
-            f'name = "{mod} HD textures"\nuid = "{mod_uid(mod)}"\nversion = 1\ncopyright = ""\n'
+            f'name = "{mod} HD textures"\nuid = "{mod_uid(mod)}"\nversion = 1\ncopyright = "Derived from Supreme Commander art; see LICENSE.txt"\n'
             'description = "Albedo, specteam and normal maps upscaled (4x-UltraSharp / RealESRGAN_x4plus): '
             '2048 for T2, T3 and experimentals, 1024 for T1."\n'
             f'author = "{REPO_URL}"\nurl = "{REPO_URL}"\nselectable = true\nenabled = true\nexclusive = false\nui_only = false\n'

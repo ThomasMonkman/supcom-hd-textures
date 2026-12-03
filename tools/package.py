@@ -8,7 +8,7 @@ Default mods: the four faction mods and all-hd (tools/combine.py). Variants:
           blueprint names X.dds, so the DXT files aren't needed)
   both    both, as built
 
-Each zip holds <mod>/ (mod_info.lua, units/...), so it's unzipped straight
+Each zip holds <mod>/ (mod_info.lua, LICENSE.txt, units/...), so it's unzipped straight
 into the game's mods folder. A mod too big for one zip is split by unit
 folder into <mod>-<variant>.part1.zip, .part2.zip, ...: unzip every part
 into the same mods folder. Entries are deflated (level 1: DDS files shrink
@@ -47,6 +47,10 @@ def package(mods, mod, variant, out, limit):
     """Writes the mod's zip(s) for one variant; returns their names."""
     keep = VARIANTS[variant]
     root = os.path.join(mods, mod)
+    # mod_info.lua and LICENSE.txt go in every part
+    top = sorted(f for f in os.listdir(root) if os.path.isfile(os.path.join(root, f)))
+    if "LICENSE.txt" not in top:
+        raise SystemExit(f"{mod} has no LICENSE.txt: run tools/combine.py or rebuild it")
     units = []
     for u in sorted(os.listdir(os.path.join(root, "units"))):
         d = os.path.join(root, "units", u)
@@ -69,7 +73,8 @@ def package(mods, mod, variant, out, limit):
         name = f"{mod}-{variant}.zip" if len(parts) == 1 else f"{mod}-{variant}.part{i + 1}.zip"
         tmp = os.path.join(out, name + ".tmp")
         with zipfile.ZipFile(tmp, "w") as z:
-            add(z, os.path.join(root, "mod_info.lua"), f"{mod}/mod_info.lua")
+            for f in top:
+                add(z, os.path.join(root, f), f"{mod}/{f}")
             for _, files in part:
                 for p, arc in files:
                     add(z, p, arc)
