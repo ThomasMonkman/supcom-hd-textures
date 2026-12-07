@@ -86,7 +86,9 @@ def shoot(a, gd, ter, info, state, hdg):
     # what's under the ground or the water isn't seen
     corners = corners[corners[:, 1] >= max(ter(x, z), a.water_height) - 0.05]
     fill = a.fill or (0.8 if air else 0.85)
-    tx, tz, zoom, _ = framing.frame(corners, pitch, W / H, (H - BAR) / H, fill, ter, (x, z), MAX_ZOOM)
+    # the camera rests on the first surface along its view line, terrain or water
+    surf = lambda px, pz: max(ter(px, pz), a.water_height)  # noqa: E731
+    tx, tz, zoom, _ = framing.frame(corners, pitch, W / H, (H - BAR) / H, fill, surf, (x, z), MAX_ZOOM)
     tag = f"{unit}_{state}_{hdg}"
     lua = f"""
 ForkThread(function()
@@ -107,7 +109,7 @@ end)
     ui = (
         "ConExecute('ui_RenderUnitBars false') ConExecute('cam_NearZoom 1') "
         "import('/lua/ui/game/gamemain.lua').HideGameUI('on') "
-        f"ForkThread(function() WaitSeconds(0.5) GetCamera('WorldCamera'):SnapTo(Vector({tx:.3f}, {ter(tx, tz):.3f}, {tz:.3f}), "
+        f"ForkThread(function() WaitSeconds(0.5) GetCamera('WorldCamera'):SnapTo(Vector({tx:.3f}, {surf(tx, tz):.3f}, {tz:.3f}), "
         f"{{0, {pitch}, 0}}, {zoom:.3f}) LOG('SNAP' .. 'PED_OK') end)"
     )
     args = ["--player", "1", "--script", script, "--window-size", f"{W}x{H}", "--camera", f"{x},{z},30",
