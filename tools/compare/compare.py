@@ -108,7 +108,8 @@ end)
         f.write(lua)
     ui = (
         "ConExecute('ui_RenderUnitBars false') ConExecute('cam_NearZoom 1') "
-        "import('/lua/ui/game/gamemain.lua').HideGameUI('on') "
+        + (f"ConExecute('eng_GraphicsLook {a.look}') " if a.look else "")
+        + "import('/lua/ui/game/gamemain.lua').HideGameUI('on') "
         f"ForkThread(function() WaitSeconds(0.5) GetCamera('WorldCamera'):SnapTo(Vector({tx:.3f}, {surf(tx, tz):.3f}, {tz:.3f}), "
         f"{{0, {pitch}, 0}}, {zoom:.3f}) LOG('SNAP' .. 'PED_OK') end)"
     )
@@ -169,6 +170,8 @@ def main():
     ap.add_argument("--water-height", type=float, default=17.5)
     ap.add_argument("--pitch", type=float, default=0.55, help="camera pitch (radians)")
     ap.add_argument("--fill", type=float, help="fraction of the frame the unit fills (default 0.85, air 0.8)")
+    ap.add_argument("--look", choices=["auto", "classic", "faf", "loud"],
+                    help="the engine's shading: classic is the original game's, faf FAF's (default: the engine's own choice, by the game data)")
     ap.add_argument("--sheet-only", action="store_true")
     a = ap.parse_args()
     config.resolve(a, ["fa", "faf", "mods", "previews", "work"], extra=["engine"])

@@ -11,7 +11,7 @@ generate the mods yourself from your own copy of the game.
 
 ## Before and after
 
-Rendered in rts-core-engine with team colour red. Close-ups at 1:1 pixels, original on the left:
+Rendered in rts-core-engine with the base game's shading and team colour red. Close-ups at 1:1 pixels, original on the left:
 
 **Aeon Specter**
 
@@ -189,6 +189,8 @@ the zips.
 that engine: pass `--engine <path to the rts-core-engine binary>` (or set
 `engine` in `config.toml`). Shots are taken on Seton's Clutch by default; for
 another map pass `--map`, `--land-spot`, `--water-spot` and `--water-height`.
+`--look classic` draws with the base game's shading (the README's images), `--look faf`
+with FAF's; by default the engine picks by the game data.
 
 `tools/compare/showcase.py <out> <quality> <UNIT> ...` turns sheets into the
 README's images (`docs/showcase/`): the sheet as lossy WebP, and a 1:1 crop of
