@@ -1,12 +1,14 @@
 """Release zips of built mods, each under GitHub's 2 GiB asset limit.
 
-usage: package.py [--out dist] [--variants fa,engine] [--limit-mb 2000] [--jobs N] [<mod> ...]
+usage: package.py [--out dist] [--variants both] [--limit-mb 3000] [--jobs N] [<mod> ...]
 
-Default mods: the four faction mods and all-hd (tools/combine.py). Variants:
+Default mods: the four faction mods and all-hd (tools/combine.py). Variants
+(default both: one zip set that works in either game):
+  both    both, as built: Forged Alliance / FAF load X.dds and never ask
+          for X.bc7.dds; rts-core-engine loads X.bc7.dds in its place
   fa      X.dds (DXT) only: Forged Alliance / FAF
   engine  X.bc7.dds only: rts-core-engine (it loads X.bc7.dds when the
           blueprint names X.dds, so the DXT files aren't needed)
-  both    both, as built
 
 Each zip holds <mod>/ (mod_info.lua, LICENSE.txt, units/...), so it's unzipped straight
 into the game's mods folder. A mod too big for one zip is split by unit
@@ -98,8 +100,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sources", nargs="*", metavar="mod", help="mods to package (default: the faction mods and all-hd)")
     ap.add_argument("--out", default=None, help="output folder (default: dist/ in the repo)")
-    ap.add_argument("--variants", default="fa,engine", help="comma-separated: " + ", ".join(VARIANTS))
-    ap.add_argument("--limit-mb", type=int, default=2000, help="largest zip (MiB; GitHub's limit is 2048)")
+    ap.add_argument("--variants", default="both", help="comma-separated: " + ", ".join(VARIANTS))
+    ap.add_argument("--limit-mb", type=int, default=3000, help="most uncompressed MiB in one zip (DDS files deflate to about 60%%, so 3000 keeps zips under GitHub's 2048 MiB; a zip over 2 GiB is reported)")
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     config.add_args(ap)
     a = ap.parse_args()

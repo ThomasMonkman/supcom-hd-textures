@@ -170,15 +170,16 @@ The preview PNGs let you re-encode without upscaling again:
 ## Release zips
 
 ```
-python tools/package.py              # dist/: every mod, fa and engine variants
+python tools/package.py              # dist/: every mod, both formats in one
 ```
 
-For each mod (the four factions and `all-hd`), `fa` zips hold the DXT `.dds`
-files (Forged Alliance / FAF) and `engine` zips the `.bc7.dds` files
-(rts-core-engine, which loads `X.bc7.dds` where a blueprint names `X.dds`).
-`--variants both` packs both in one. Each zip unpacks to `<mod>/` in the
-game's `mods` folder. A mod over the limit (`--limit-mb`, default 2000, under
-GitHub's 2 GiB per release asset) is split into `.part1.zip`, `.part2.zip`,
+Each mod (the four factions and `all-hd`) ships once, with both formats:
+Forged Alliance / FAF load the DXT `.dds` files and never look at the
+`.bc7.dds` ones, and rts-core-engine loads `X.bc7.dds` where a blueprint names
+`X.dds`. `--variants fa` or `--variants engine` packs one format only (a
+smaller download for one game). Each zip unpacks to `<mod>/` in the
+game's `mods` folder. A mod over the limit (`--limit-mb`, default 3000 MiB of
+uncompressed files, so each zip stays under GitHub's 2 GiB per release asset) is split into `.part1.zip`, `.part2.zip`,
 ...: unzip every part into the same `mods` folder. `dist/SHA256SUMS` lists
 the zips.
 
